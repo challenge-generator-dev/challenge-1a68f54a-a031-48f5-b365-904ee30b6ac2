@@ -1,0 +1,58 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: algorithm-optimization
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  application:
+    name: Optimizacion de algoritmos
+    description: Analisis y comparacion de algoritmos para transacciones financieras
+    java-version: 21
+
+app:
+  reports:
+    # El adaptador de persistencia utiliza este directorio para los informes JSON.
+    directory: ${APP_REPORTS_DIRECTORY:./reports}
+  demo:
+    # Se desactiva por defecto para no ejecutar mediciones costosas en cada arranque.
+    # Puede habilitarse con APP_DEMO_ENABLED=true o --app.demo.enabled=true.
+    enabled: ${APP_DEMO_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.pragma.algorithms: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+
+app:
+  demo:
+    enabled: true
